@@ -18,3 +18,14 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    App\Service\Cart\CartInterface:
+        class: App\Service\Cart\SessionCart
+
+    App\Service\Cart\SessionCart:
+        arguments:
+            - '@request_stack'
+
+    App\Service\Cart\CartHandler:
+        arguments:
+            - '@App\Service\Cart\CartInterface'
